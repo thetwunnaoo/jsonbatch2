@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HTTP Request by AJAX - Open Weather Map </title>
+    </head>
+    <body>
+
+        <script type="text/javascript">
+
+            const latitude = "26.1427008";
+            const longitude = "127.674009";
+            const key = 'ad8ccec35409186916a0c208b0413d4c';
+            let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=ad8ccec35409186916a0c208b0413d4c`;
+
+            // console.log(uri);
+
+            const xmlhttp = new XMLHttpRequest();
+            xmlhttp.open("GET",uri,false);
+            xmlhttp.send();
+
+            let result;
+
+            if(xmlhttp.readyState === 4 && xmlhttp.status === 200){
+                result = xmlhttp.responseText;
+            }
+
+            result = JSON.parse(result);
+
+            // Dot Notatin
+            // Bracket Notation
+
+            console.log(result);
+            console.log(result.weather); // Dot Notation 
+            console.log(result.weather[0].main); // Dot Notation 
+            console.log(result.weather[0]["main"]); // Bracket Notation
+
+            console.log(result.wind.speed); // Dot Notation
+            console.log(result.wind["speed"]); // Brcket Notation
+            console.log(result["wind"]["speed"]); // Brcket Notation 
+
+
+
+        </script>
+
+
+    </body>
+</html>

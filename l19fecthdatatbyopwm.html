@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Fetch - Open Weather Map </title>
+    </head>
+    <body>
+
+        <script type="text/javascript">
+
+            const latitude = "26.1427008";
+            const longitude = "127.674009";
+            const key = 'ad8ccec35409186916a0c208b0413d4c';
+            let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=ad8ccec35409186916a0c208b0413d4c`;
+
+            // console.log(uri);
+
+            fetch(uri).then(function(response){
+                console.log(response);
+                console.log(response.status);
+                return response.json();
+            }).then(function(data){
+                console.log(data.weather); // Dot Notation 
+                console.log(data.weather[0].main); // Dot Notation 
+                console.log(data.weather[0]["main"]); // Bracket Notation
+
+                console.log(data.wind.speed); // Dot Notation
+                console.log(data.wind["speed"]); // Brcket Notation
+                console.log(data["wind"]["speed"]); // Brcket Notation 
+            }).catch(function(err){
+                console.log(err);
+            });
+
+
+        </script>
+
+
+    </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Axios - Open Weather Map </title>
+    </head>
+    <body>
+
+
+        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+        <script type="text/javascript">
+
+            const latitude = "26.1427008";
+            const longitude = "127.674009";
+            const key = 'ad8ccec35409186916a0c208b0413d4c';
+            let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=ad8ccec35409186916a0c208b0413d4c`;
+
+            // console.log(uri);
+
+            axios({
+                method:"GET",
+                url:uri
+                }).then((response)=>{
+                    console.log(response.data.weather); // Dot Notation 
+                    console.log(response.data.weather[0].main); // Dot Notation 
+                    console.log(response.data.weather[0]["main"]); // Bracket Notation
+
+                    console.log(response.data.wind.speed); // Dot Notation
+                    console.log(response.data.wind["speed"]); // Brcket Notation
+                    console.log(response.data["wind"]["speed"]); // Brcket Notation 
+                }).catch((err)=>{
+                    console.log(err);
+                });
+
+           
+
+
+        </script>
+
+
+    </body>
+</html>
